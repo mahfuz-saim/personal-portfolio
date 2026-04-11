@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 
 export function ContactCard() {
   return (
-    <div className="surface surface-glow grid gap-8 overflow-hidden p-7 md:grid-cols-[1.1fr_0.9fr] md:p-10">
+    <div className="surface surface-glow grid gap-6 overflow-hidden p-5 sm:p-7 md:gap-8 md:grid-cols-[1.1fr_0.9fr] md:p-10">
       <div>
         <span className="eyebrow">Contact</span>
         <h3 className="mt-5 text-3xl font-semibold md:text-4xl">Let&apos;s build something with real-world impact.</h3>
@@ -29,7 +29,7 @@ export function ContactCard() {
         </div>
       </div>
 
-      <form className="rounded-[24px] border border-white/10 bg-black/10 p-5">
+      <form className="rounded-[24px] border border-white/10 bg-black/10 p-4 sm:p-5">
         <div className="grid gap-4">
           <label className="grid gap-2 text-sm">
             <span>Name</span>
@@ -51,8 +51,8 @@ export function ContactCard() {
             <span>Project</span>
             <textarea
               placeholder="Tell me what you're building or hiring for."
-              rows={5}
-              className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm outline-none transition focus:border-secondary"
+              rows={4}
+              className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm outline-none transition focus:border-secondary resize-none"
             />
           </label>
           <Button asChild className="w-full">

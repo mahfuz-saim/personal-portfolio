@@ -47,7 +47,7 @@ export function ExperienceSection() {
         <div className="relative mt-14">
           <div className="absolute bottom-0 left-1/2 top-0 hidden w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-accent/60 to-transparent lg:block" />
 
-          <div className="space-y-5 lg:-space-y-4">
+          <div className="space-y-4 lg:space-y-5 lg:-space-y-4">
             {experiences.map((item, index) => {
               const isLeft = index % 2 === 0;
 
@@ -65,8 +65,8 @@ export function ExperienceSection() {
                           ? "timeline-entry-left"
                           : "timeline-entry-right"
                         : isLeft
-                          ? "translate-x-[-72px] translate-y-[18px] opacity-0"
-                          : "translate-x-[72px] translate-y-[18px] opacity-0",
+                          ? "lg:translate-x-[-72px] lg:translate-y-[18px] opacity-0"
+                          : "lg:translate-x-[72px] lg:translate-y-[18px] opacity-0",
                       isLeft ? "lg:mr-2" : "lg:ml-2"
                     ].join(" ")}
                     style={{ animationDelay: `${index * 120}ms` }}
