@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowUpRight, Github, Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -15,7 +14,7 @@ type Project = {
   demo: string;
 };
 
-export function ProjectCard({ project, index }: { project: Project; index: number }) {
+export function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="surface surface-glow group relative overflow-hidden p-6 transition duration-500 hover:-translate-y-1 hover:border-secondary/30 md:p-7">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,255,204,0.14),transparent_28%),radial-gradient(circle_at_bottom_left,rgba(255,119,0,0.16),transparent_32%)] opacity-0 transition duration-500 group-hover:opacity-100" />
@@ -50,14 +49,14 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">{project.status}</p>
           <div className="flex gap-2">
             <Button asChild size="icon" variant="ghost">
-              <Link href={project.github} aria-label={`${project.title} GitHub link`}>
+              <a href={project.github} aria-label={`${project.title} GitHub link`} target="_blank" rel="noopener noreferrer">
                 <Github className="h-4 w-4" />
-              </Link>
+              </a>
             </Button>
             <Button asChild size="icon" variant="secondary">
-              <Link href={project.demo} aria-label={`${project.title} demo link`}>
+              <a href={project.demo} aria-label={`${project.title} demo link`} target="_blank" rel="noopener noreferrer">
                 <ArrowUpRight className="h-4 w-4" />
-              </Link>
+              </a>
             </Button>
           </div>
         </div>

@@ -13,8 +13,8 @@ export function ProjectsSection() {
         />
 
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.title} project={project} index={index} />
+          {projects.map((project) => (
+            <ProjectCard key={project.title} project={project} />
           ))}
         </div>
       </div>
