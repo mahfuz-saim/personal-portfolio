@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 42 28% 96%;
+  --foreground: 210 18% 12%;
+  --muted: 38 20% 90%;
+  --muted-foreground: 210 10% 40%;
+  --border: 35 20% 82%;
+  --card: 0 0% 100%;
+  --card-foreground: 210 18% 12%;
+  --accent: 24 100% 52%;
+  --accent-foreground: 0 0% 100%;
+  --secondary: 185 78% 48%;
+  --secondary-foreground: 210 30% 10%;
+}
+
+.dark {
+  --background: 210 24% 7%;
+  --foreground: 48 30% 96%;
+  --muted: 212 24% 13%;
+  --muted-foreground: 38 18% 71%;
+  --border: 214 22% 20%;
+  --card: 214 28% 10%;
+  --card-foreground: 48 30% 96%;
+  --accent: 25 100% 56%;
+  --accent-foreground: 210 40% 7%;
+  --secondary: 175 92% 54%;
+  --secondary-foreground: 210 40% 7%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  background-image:
+    radial-gradient(circle at top, rgba(255, 130, 32, 0.15), transparent 28%),
+    radial-gradient(circle at 85% 12%, rgba(15, 255, 190, 0.14), transparent 22%),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02), transparent 28%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 84px 84px;
+  mask-image: radial-gradient(circle at center, black 25%, transparent 82%);
+  pointer-events: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 119, 0, 0.08), transparent 24%),
+    radial-gradient(circle at 80% 22%, rgba(0, 255, 213, 0.08), transparent 20%),
+    radial-gradient(circle at 60% 80%, rgba(157, 255, 0, 0.05), transparent 16%);
+  pointer-events: none;
+}
+
+::selection {
+  background: hsl(var(--accent) / 0.3);
+}
+
+@keyframes timelineInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-72px) translateY(18px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+}
+
+@keyframes timelineInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(72px) translateY(18px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+}
+
+@keyframes timelinePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 132, 0, 0.18);
+  }
+
+  50% {
+    box-shadow: 0 0 0 10px rgba(255, 132, 0, 0);
+  }
+}
+
+@keyframes portraitRise {
+  0% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply tracking-tight;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .surface {
+    @apply rounded-[28px] border border-white/10 bg-card/75 backdrop-blur-xl;
+  }
+
+  .surface-glow {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.05),
+      0 24px 80px rgba(0, 0, 0, 0.28),
+      0 8px 24px rgba(255, 132, 0, 0.08);
+  }
+
+  .section-padding {
+    @apply py-10 md:py-12;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs uppercase tracking-[0.24em] text-muted-foreground;
+  }
+
+  .gradient-text {
+    background: linear-gradient(120deg, hsl(var(--secondary)), hsl(var(--accent)) 55%, #d6ff6b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .timeline-entry-left {
+    animation: timelineInLeft 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    opacity: 0;
+  }
+
+  .timeline-entry-right {
+    animation: timelineInRight 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    opacity: 0;
+  }
+
+  .timeline-node {
+    animation: timelinePulse 2.8s ease-in-out infinite;
+  }
+
+  .animate-portrait-rise {
+    animation: portraitRise 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: transform, opacity;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-portrait-rise {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
