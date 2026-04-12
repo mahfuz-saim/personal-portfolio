@@ -82,44 +82,46 @@ export const projects = [
 export const skillGroups = [
   {
     title: "Frontend",
-    level: "Strong Working Proficiency",
     items: [
-      { name: "React", expertise: 85 },
-      { name: "Next.js", expertise: 82 },
-      { name: "React Native", expertise: 78 },
-      { name: "Tailwind CSS", expertise: 83 },
-      { name: "Expo", expertise: 74 }
+      { name: "React", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
+      { name: "Next.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" },
+      { name: "React Native", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
+      { name: "Tailwind CSS", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
+      { name: "JavaScript", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
+      { name: "Vite", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" }
     ]
   },
   {
     title: "Backend",
-    level: "Strong Working Proficiency",
     items: [
-      { name: "Node.js", expertise: 84 },
-      { name: "Express.js", expertise: 80 },
-      { name: "Machine Learning", expertise: 68 },
-      { name: "Python", expertise: 86 },
-      { name: "TypeScript", expertise: 75 }
+      { name: "Node.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" },
+      { name: "Express.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg" },
+      { name: "Python", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" },
+      { name: "TypeScript", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" },
+      { name: "Gemini AI", logo: "https://www.gstatic.com/devrel-devsite/prod/v2d2c2f0920cd41ccef5c946b183b1654558ff41667b9db1d1e5cfc008e1b5b9b/google_favicon_48dp.png" },
+      { name: "GraphQL", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/graphql/graphql-plain.svg" }
     ]
   },
   {
-    title: "Database",
-    level: "Working Proficiency",
+    title: "Database & ORM",
     items: [
-      { name: "PostgreSQL", expertise: 78 },
-      { name: "Drizzle", expertise: 64 },
-      { name: "Prisma", expertise: 66 },
-      { name: "Firebase", expertise: 61 }
+      { name: "PostgreSQL", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" },
+      { name: "Firebase", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg" },
+      { name: "Prisma", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prisma/prisma-original.svg" },
+      { name: "MongoDB", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" },
+      { name: "Mongoose", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongoose/mongoose-original.svg" },
+      { name: "Redis", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" }
     ]
   },
   {
-    title: "Tools",
-    level: "Beginner",
+    title: "Tools & Others",
     items: [
-      { name: "Git", expertise: 84 },
-      { name: "Docker", expertise: 45 },
-      { name: "VS Code", expertise: 88 },
-      { name: "Competitive Programming", expertise: 74 }
+      { name: "Git", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" },
+      { name: "Docker", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" },
+      { name: "VS Code", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" },
+      { name: "Electron", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/electron/electron-original.svg" },
+      { name: "WebRTC", logo: "https://webrtc.org/assets/images/webrtc-logo-vert-retro-255x305.png" },
+      { name: "GitHub", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" }
     ]
   }
 ];

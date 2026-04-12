@@ -8,10 +8,10 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-white/5 bg-background/75 backdrop-blur-xl">
       <div className="container flex h-16 items-center justify-between">
         <a href="#top" className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-white/50 bg-white p-0.5 shadow-[0_10px_28px_rgba(255,132,0,0.1)]">
-            <Image src="/images/logo.png" alt="Mahfuz Saim logo" width={36} height={36} className="h-full w-full scale-110 object-contain" />
+          <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-white bg-background/100 p-0.5 shadow-[0_10px_28px_rgba(255,132,0,0.1)]">
+            <Image src="/images/logo.png" alt="Mahfuz Saim logo" width={62} height={62} className="h-full w-full scale-110 object-contain" />
           </span>
-          <p className="font-[var(--font-display)] text-lg font-semibold tracking-[0.08em] text-foreground">
+          <p className="font-[var(--font-display)] text-lg font-semibold tracking-[0.08em] text-foreground text-bold">
             Mahfuz Saim
           </p>
         </a>

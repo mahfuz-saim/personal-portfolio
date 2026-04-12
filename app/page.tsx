@@ -16,9 +16,8 @@ export default function Home() {
       <AboutSection />
       <AchievementsSection />
       <ProjectsSection />
-      <SkillsSection />
       <ExperienceSection />
-
+      <SkillsSection />
       <section id="contact" className="section-padding">
         <div className="container">
           <ContactCard />
