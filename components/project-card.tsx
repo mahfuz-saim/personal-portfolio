@@ -1,64 +1,99 @@
-import { ArrowUpRight, Github, Sparkles } from "lucide-react";
+"use client";
 
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight, Github, Star } from "lucide-react";
 
-type Project = {
-  title: string;
-  subtitle: string;
-  category: string;
-  description: string;
-  highlights: string[];
-  stack: string[];
-  status: string;
-  github: string;
-  demo: string;
-};
+import { ProjectVisual } from "@/components/project-visual";
+import type { Project } from "@/lib/data";
+import { cn } from "@/lib/utils";
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const onPointerMove = (event: React.PointerEvent<HTMLElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--x", `${event.clientX - rect.left}px`);
+    event.currentTarget.style.setProperty("--y", `${event.clientY - rect.top}px`);
+  };
+
   return (
-    <article className="surface surface-glow group relative overflow-hidden p-6 transition duration-500 hover:-translate-y-1 hover:border-secondary/30 md:p-7">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,255,204,0.14),transparent_28%),radial-gradient(circle_at_bottom_left,rgba(255,119,0,0.16),transparent_32%)] opacity-0 transition duration-500 group-hover:opacity-100" />
-
-      <div className="relative flex h-full flex-col">
-        <div>
-          <span className="eyebrow">{project.category}</span>
-          <h3 className="mt-4 text-2xl font-semibold">{project.title}</h3>
-          <p className="mt-2 text-sm uppercase tracking-[0.2em] text-secondary">{project.subtitle}</p>
+    <article
+      onPointerMove={onPointerMove}
+      className="card spotlight group flex h-full flex-col overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:border-primary/40"
+    >
+      <div className="relative aspect-[20/9] overflow-hidden border-b border-border bg-muted/30">
+        <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.04]">
+          <ProjectVisual kind={project.visual} />
         </div>
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-card/80 to-transparent" />
+      </div>
 
-        <p className="mt-6 text-sm leading-7 text-muted-foreground">{project.description}</p>
-
-        <div className="mt-6 flex flex-wrap gap-2">
-          {project.stack.map((item) => (
-            <span key={item} className="rounded-full border border-white/10 px-3 py-1 text-xs text-muted-foreground">
-              {item}
+      <div className="relative flex flex-1 flex-col p-6">
+        <p className="mb-3 flex flex-wrap items-center gap-2 font-mono text-[11px] text-muted-foreground">
+          <span>{String(index + 1).padStart(2, "0")}</span>
+          <span className="h-px w-4 bg-border" aria-hidden />
+          <span className="text-foreground/80">{project.category}</span>
+          {project.stars ? (
+            <span className="ml-1 inline-flex items-center gap-1 rounded border border-amber-500/30 bg-amber-500/10 px-1.5 text-amber-600 dark:text-amber-300">
+              <Star className="h-3 w-3 fill-current" /> {project.stars} stars
             </span>
-          ))}
-        </div>
-
-        <div className="mt-6 space-y-3">
-          {project.highlights.map((highlight) => (
-            <div key={highlight} className="flex items-start gap-3 text-sm text-foreground/90">
-              <Sparkles className="mt-0.5 h-4 w-4 text-accent" />
-              <span>{highlight}</span>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-8 flex items-center justify-between gap-4 border-t border-white/10 pt-5">
-          <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">{project.status}</p>
-          <div className="flex gap-2">
-            <Button asChild size="icon" variant="ghost">
-              <a href={project.github} aria-label={`${project.title} GitHub link`} target="_blank" rel="noopener noreferrer">
+          ) : null}
+        </p>
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h3 className="text-xl font-semibold md:text-2xl">{project.title}</h3>
+            <p className="mt-1 font-mono text-xs uppercase tracking-wider text-primary">{project.subtitle}</p>
+          </div>
+          <div className="flex shrink-0 gap-1.5">
+            {project.github ? (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} source code on GitHub`}
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition hover:border-primary/50 hover:text-foreground"
+              >
                 <Github className="h-4 w-4" />
               </a>
-            </Button>
-            <Button asChild size="icon" variant="secondary">
-              <a href={project.demo} aria-label={`${project.title} demo link`} target="_blank" rel="noopener noreferrer">
+            ) : null}
+            {project.demo ? (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${project.title} live`}
+                className="flex h-9 w-9 items-center justify-center rounded-lg bg-foreground text-background transition hover:-translate-y-0.5"
+              >
                 <ArrowUpRight className="h-4 w-4" />
               </a>
-            </Button>
+            ) : null}
           </div>
+        </div>
+
+        <p className="mt-4 text-[15px] leading-7 text-muted-foreground">{project.description}</p>
+
+        <ul className="mt-5 grid gap-2">
+          {project.highlights.map((highlight) => (
+            <li key={highlight} className="flex items-start gap-2.5 text-sm text-foreground/85">
+              <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br from-primary to-accent" />
+              {highlight}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-auto pt-6">
+          <div className="flex flex-wrap gap-1.5">
+            {project.stack.map((item) => (
+              <span key={item} className="chip">
+                {item}
+              </span>
+            ))}
+          </div>
+          <p
+            className={cn(
+              "mt-5 flex items-center gap-2 border-t border-border pt-4 font-mono text-xs text-muted-foreground"
+            )}
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-success" />
+            {project.status}
+          </p>
         </div>
       </div>
     </article>

@@ -1,46 +1,69 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { MoonStar, SunMedium } from "lucide-react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
 
-type Theme = "dark" | "light";
+export type ThemePreference = "system" | "light" | "dark";
+
+export const THEME_STORAGE_KEY = "theme-preference";
+
+type ThemeContextValue = {
+  preference: ThemePreference;
+  resolved: "light" | "dark";
+  setPreference: (value: ThemePreference) => void;
+};
+
+const ThemeContext = createContext<ThemeContextValue | null>(null);
+
+const media = () => window.matchMedia("(prefers-color-scheme: dark)");
+
+function applyTheme(preference: ThemePreference): "light" | "dark" {
+  const resolved = preference === "system" ? (media().matches ? "dark" : "light") : preference;
+  const root = document.documentElement;
+  root.classList.toggle("dark", resolved === "dark");
+  root.style.colorScheme = resolved;
+  return resolved;
+}
+
+/**
+ * Inline script that runs before paint so the correct theme is applied
+ * without a flash. Defaults to the operating-system preference.
+ */
+export const themeInitScript = `(function(){try{var p=localStorage.getItem('${THEME_STORAGE_KEY}')||'system';var d=p==='dark'||(p==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.toggle('dark',d);r.style.colorScheme=d?'dark':'light';}catch(e){}})();`;
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("dark");
-  const [mounted, setMounted] = useState(false);
+  const [preference, setPreferenceState] = useState<ThemePreference>("system");
+  const [resolved, setResolved] = useState<"light" | "dark">("dark");
 
   useEffect(() => {
-    const storedTheme = window.localStorage.getItem("portfolio-theme") as Theme | null;
-    // const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    const activeTheme = storedTheme ?? "dark";
-
-    setTheme(activeTheme);
-    document.documentElement.classList.toggle("dark", activeTheme === "dark");
-    setMounted(true);
+    const stored = window.localStorage.getItem(THEME_STORAGE_KEY) as ThemePreference | null;
+    const initial = stored === "light" || stored === "dark" ? stored : "system";
+    setPreferenceState(initial);
+    setResolved(applyTheme(initial));
   }, []);
 
   useEffect(() => {
-    if (!mounted) {
-      return;
+    if (preference !== "system") return;
+    const mq = media();
+    const onChange = () => setResolved(applyTheme("system"));
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, [preference]);
+
+  const setPreference = useCallback((value: ThemePreference) => {
+    setPreferenceState(value);
+    if (value === "system") {
+      window.localStorage.removeItem(THEME_STORAGE_KEY);
+    } else {
+      window.localStorage.setItem(THEME_STORAGE_KEY, value);
     }
+    setResolved(applyTheme(value));
+  }, []);
 
-    document.documentElement.classList.toggle("dark", theme === "dark");
-    window.localStorage.setItem("portfolio-theme", theme);
-  }, [mounted, theme]);
+  return <ThemeContext.Provider value={{ preference, resolved, setPreference }}>{children}</ThemeContext.Provider>;
+}
 
-  return (
-    <>
-      {children}
-      {/* Theme changing option - commented out to use dark theme by default */}
-      {/* <button
-        type="button"
-        aria-label="Toggle theme"
-        aria-pressed={theme === "light"}
-        onClick={() => setTheme((current) => (current === "dark" ? "light" : "dark"))}
-        className="fixed bottom-5 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-card/80 text-sm font-semibold text-foreground shadow-glow backdrop-blur md:bottom-8 md:right-8"
-      >
-        {theme === "dark" ? <SunMedium className="h-5 w-5" /> : <MoonStar className="h-5 w-5" />}
-      </button> */}
-    </>
-  );
+export function useTheme() {
+  const context = useContext(ThemeContext);
+  if (!context) throw new Error("useTheme must be used within ThemeProvider");
+  return context;
 }

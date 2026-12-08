@@ -1,156 +1,156 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { Github, Linkedin, Sparkles } from "lucide-react";
+import { motion } from "motion/react";
+import { TerminalSquare } from "lucide-react";
+
+import { cn } from "@/lib/utils";
 
 const terminalCommands = [
   {
     command: "whoami",
     output:
-      "Full stack developer, startup founder, and CSE undergraduate building production-grade software with strong backend depth and a bias for shipping useful things."
+      "Mahfuz Saim — full-stack engineer, startup founder and CSE undergrad at RUET. I ship production software with real backend depth and a bias for useful things."
   },
   {
-    command: "focus",
+    command: "cat focus.txt",
     output:
-      "Real-time apps, AI-assisted products, scalable APIs, mobile experiences, and software that solves practical business problems."
+      "Real-time systems (WebRTC, WebSocket), AI-assisted products (Gemini, Claude, OpenAI), fintech tooling for SMEs and mobile apps people actually use."
   },
   {
-    command: "wins",
+    command: "git log --wins",
     output:
-      "1st Runner-Up at SOLVIO AI Hackathon 2025, 1st Place in the University Innovation Hub Program, and ongoing startup execution through Bebsapati and DeveloFirm."
+      "★ 1st Runner-Up — SOLVIO AI Hackathon 2025\n★ 1st Place — University Innovation Hub Program (pre-seed funded)\n★ Founder — Bebsapati · DeveloFirm"
   },
   {
-    command: "stack",
+    command: "ls ~/stack",
     output:
-      "React, Next.js, React Native, Node.js, Python, TypeScript, PostgreSQL, WebRTC, and product-oriented frontend systems."
+      "typescript/  next.js/  react-native/  node.js/  hono/  postgresql/  prisma/  mongodb/  webrtc/  electron/  docker/"
   },
   {
-    command: "mode",
+    command: "./philosophy.sh",
     output:
-      "I like owning outcomes end-to-end: product thinking, implementation, iteration, and making the final result feel sharp, reliable, and intentional."
+      "Own the outcome end-to-end: understand the problem, ship fast, measure, iterate — and make the final thing feel sharp, reliable and intentional."
   }
 ];
 
 export function HeroAiPreview() {
-  const [activeCommand, setActiveCommand] = useState(terminalCommands[0]);
-  const [visibleCommand, setVisibleCommand] = useState(terminalCommands[0]);
-  const [typedOutput, setTypedOutput] = useState("");
-  const [showCommand, setShowCommand] = useState(true);
-  const [isTyping, setIsTyping] = useState(true);
-  const timeoutsRef = useRef<number[]>([]);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [typed, setTyped] = useState("");
+  const [typing, setTyping] = useState(true);
+  const [autoplay, setAutoplay] = useState(true);
+  const timers = useRef<number[]>([]);
+
+  const active = terminalCommands[activeIndex];
 
   useEffect(() => {
-    timeoutsRef.current.forEach((timeout) => window.clearTimeout(timeout));
-    timeoutsRef.current = [];
+    timers.current.forEach(window.clearTimeout);
+    timers.current = [];
+    setTyped("");
+    setTyping(true);
 
-    setVisibleCommand(activeCommand);
-    setTypedOutput("");
-    setShowCommand(true);
-    setIsTyping(true);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      setTyped(active.output);
+      setTyping(false);
+      return;
+    }
 
-    const startTypingTimeout = window.setTimeout(() => {
-      let index = 0;
-
-      const typeNext = () => {
-        index += 1;
-        setTypedOutput(activeCommand.output.slice(0, index));
-
-        if (index < activeCommand.output.length) {
-          const nextTimeout = window.setTimeout(typeNext, 16);
-          timeoutsRef.current.push(nextTimeout);
-        } else {
-          setIsTyping(false);
+    let index = 0;
+    const tick = () => {
+      index += 2;
+      setTyped(active.output.slice(0, index));
+      if (index < active.output.length) {
+        timers.current.push(window.setTimeout(tick, 14));
+      } else {
+        setTyping(false);
+        if (autoplay) {
+          timers.current.push(
+            window.setTimeout(() => setActiveIndex((current) => (current + 1) % terminalCommands.length), 4200)
+          );
         }
-      };
-
-      typeNext();
-    }, 320);
-
-    timeoutsRef.current.push(startTypingTimeout);
+      }
+    };
+    timers.current.push(window.setTimeout(tick, 380));
 
     return () => {
-      timeoutsRef.current.forEach((timeout) => window.clearTimeout(timeout));
-      timeoutsRef.current = [];
+      timers.current.forEach(window.clearTimeout);
+      timers.current = [];
     };
-  }, [activeCommand]);
+  }, [active, autoplay]);
 
   return (
-    <div className="relative animate-float">
-      <div className="absolute -left-6 top-14 h-36 w-36 rounded-full border border-accent/25 bg-accent/10 blur-2xl" />
-      <div className="absolute -right-4 bottom-10 h-28 w-28 rounded-full border border-white/10 bg-white/10 blur-2xl" />
-
-      <div className="surface surface-glow p-4">
-        <div className="rounded-[1.5rem] border border-white/10 bg-[#0b1118] p-5">
-          <div className="mb-4 flex items-center justify-between gap-3 text-xs text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <Sparkles size={14} className="text-accent" />
-              Terminal
-            </div>
+    <motion.div
+      initial={{ opacity: 0, y: 30, rotateX: 8 }}
+      animate={{ opacity: 1, y: 0, rotateX: 0 }}
+      transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+      className="relative [perspective:1200px]"
+    >
+      <div
+        aria-hidden
+        className="absolute -inset-px rounded-2xl bg-gradient-to-br from-primary/60 via-accent/30 to-secondary/50 opacity-70 blur-xl"
+      />
+      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0a0d14] text-slate-200 shadow-2xl">
+        {/* window chrome */}
+        <div className="flex items-center gap-3 border-b border-white/10 bg-white/[0.03] px-4 py-3">
+          <div className="flex gap-1.5" aria-hidden>
+            <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
+            <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
+            <span className="h-3 w-3 rounded-full bg-[#28c840]" />
           </div>
-
-          <div
-            className="min-h-[220px] rounded-[1.4rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02))] px-5 py-5 font-mono transition duration-300"
-          >
-            {showCommand ? (
-              <p className="text-sm text-slate-300">
-                <span className="text-accent">$ </span>
-                {visibleCommand.command}
-              </p>
-            ) : null}
-
-            <div className="mt-6">
-              <p className="min-h-[96px] text-lg leading-8 text-slate-100 md:text-[1.15rem]">
-                {typedOutput}
-                {isTyping ? (
-                  <span className="ml-1 inline-block h-5 w-2 animate-pulse rounded-sm bg-accent/90 align-middle" />
-                ) : null}
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-5 flex flex-wrap gap-2">
-            {terminalCommands.map((item) => {
-              const isActive = item.command === activeCommand.command;
-
-              return (
-                <button
-                  key={item.command}
-                  type="button"
-                  onClick={() => setActiveCommand(item)}
-                  className={[
-                    "rounded-full border px-3 py-1.5 font-mono text-xs transition",
-                    isActive
-                      ? "border-accent/40 bg-accent/10 text-accent"
-                      : "border-white/10 bg-white/5 text-slate-300 hover:border-white/20 hover:bg-white/10"
-                  ].join(" ")}
-                >
-                  {item.command}
-                </button>
-              );
-            })}
-          </div>
+          <p className="flex flex-1 items-center justify-center gap-2 font-mono text-xs text-slate-400">
+            <TerminalSquare className="h-3.5 w-3.5" />
+            saim@portfolio: ~
+          </p>
+          <span className="font-mono text-[10px] text-emerald-400">● live</span>
         </div>
 
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <Link
-            href="https://github.com/mahfuz-saim"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm transition hover:bg-white/10"
-          >
-            GitHub <Github size={16} />
-          </Link>
-          <Link
-            href="https://www.linkedin.com/in/mahfuz-saim/"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center justify-between rounded-2xl border border-accent/30 bg-accent/10 px-4 py-3 text-sm text-accent transition hover:bg-accent/15"
-          >
-            LinkedIn <Linkedin size={16} />
-          </Link>
+        <div className="relative min-h-[260px] px-5 py-5 font-mono text-[13px] leading-6 md:min-h-[280px]">
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-16 animate-scan bg-gradient-to-b from-transparent via-cyan-400/[0.04] to-transparent" />
+          <p>
+            <span className="text-emerald-400">saim</span>
+            <span className="text-slate-500">@</span>
+            <span className="text-cyan-400">portfolio</span>
+            <span className="text-slate-500">:~$ </span>
+            <span className="text-slate-100">{active.command}</span>
+          </p>
+          <p className="mt-3 whitespace-pre-line text-slate-300" aria-live="polite">
+            {typed}
+            <span
+              aria-hidden
+              className={cn(
+                "ml-0.5 inline-block h-4 w-2 translate-y-0.5 bg-cyan-400",
+                typing ? "opacity-100" : "animate-blink"
+              )}
+            />
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5 border-t border-white/10 bg-white/[0.02] px-4 py-3">
+          {terminalCommands.map((item, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <button
+                key={item.command}
+                type="button"
+                onClick={() => {
+                  setAutoplay(false);
+                  setActiveIndex(index);
+                }}
+                aria-pressed={isActive}
+                className={cn(
+                  "rounded-md border px-2.5 py-1 font-mono text-[11px] transition",
+                  isActive
+                    ? "border-cyan-400/50 bg-cyan-400/10 text-cyan-300"
+                    : "border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/25 hover:text-slate-200"
+                )}
+              >
+                {item.command}
+              </button>
+            );
+          })}
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
